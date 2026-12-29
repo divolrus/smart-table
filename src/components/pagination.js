@@ -4,9 +4,9 @@ export const initPagination = ({
   pages,
   fromRow,
   toRow,
-  totalRows,
+  totalRows},
   createPage,
-}) => {
+) => {
   // @todo: #2.3 - подготовить шаблон кнопки для страницы и очистить контейнер
   const pageTemplate = pages.firstElementChild.cloneNode(true);
   pages.firstElementChild.remove();
@@ -53,7 +53,7 @@ export const initPagination = ({
 
     // @todo: #2.5 - обновить статус пагинации
     fromRow.textContent = (page - 1) * limit + 1;
-    toRow.textContent = Math.min(page * limit, total);
+    toRow.textContent = Math.min((page * limit), total);
     totalRows.textContent = total;
   };
 

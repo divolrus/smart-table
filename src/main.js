@@ -21,9 +21,8 @@ const api = initData(sourceData);
  */
 function collectState() {
   const state = processFormData(new FormData(sampleTable.container));
-
-  const rowsPerPage = parseInt(state.rowsPerPage ?? "10", 10) || 10;
-  const page = parseInt(state.page ?? 1, 10) || 1;
+    const rowsPerPage = parseInt(state.rowsPerPage) || 10; // fallback
+    const page = parseInt(state.page ?? 1) || 1;
 
   return {
     ...state,
@@ -47,7 +46,7 @@ async function render(action) {
 
   const { total, items } = await api.getRecords(query);
 
-  updatePagination(total, query);
+  updatePagination(total, { page: state.page, limit: state.rowsPerPage });
   sampleTable.render(items);
 }
 
@@ -73,20 +72,17 @@ const applySorting = initSorting([
   sampleTable.header.elements.sortByTotal,
 ]);
 
-const { applyPagination, updatePagination } = initPagination({
-  pages: sampleTable.pagination.elements.pages,
-  fromRow: sampleTable.pagination.elements.fromRow,
-  toRow: sampleTable.pagination.elements.toRow,
-  totalRows: sampleTable.pagination.elements.totalRows,
-  createPage: (el, page, isCurrent) => {
-    const input = el.querySelector("input");
-    const label = el.querySelector("span");
-    input.value = page;
-    input.checked = isCurrent;
-    label.textContent = page;
-    return el;
-  },
-});
+const { applyPagination, updatePagination } = initPagination(
+    sampleTable.pagination.elements,
+    (el, page, isCurrent) => {
+        const input = el.querySelector("input");
+        const label = el.querySelector("span");
+        input.value = page;
+        input.checked = isCurrent;
+        label.textContent = page;
+        return el;
+    }
+);
 
 const appRoot = document.querySelector("#app");
 appRoot.appendChild(sampleTable.container);
@@ -99,4 +95,5 @@ async function init() {
   });
 }
 
-init().then(render);
+init().then(render)
+.catch(err => console.error('Ошибка при инициализации:', err));

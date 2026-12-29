@@ -1,5 +1,5 @@
 import { cloneTemplate } from "../lib/utils.js";
-
+import {initFiltering} from "../components/filtering.js";
 /**
  * Инициализирует таблицу и вызывает коллбэк при любых изменениях и нажатиях на кнопки
  *
